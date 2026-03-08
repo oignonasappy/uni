@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>うに。</title>
+  <meta name="description" content="ブランセのうに構文ジェネレータ。">
+  <link rel="shortcut icon" href="./blanchet4.png" type="image/x-icon">
+  <meta property="og:image" content="https://oignonasappy.github.io/uni/blanchet1.png">
+
+  <style>
+    body {
+      display: flex;
+      min-height: 100vh;
+      flex-direction: column;
+      margin: 0;
+      background-image: linear-gradient(#000d), url("./blanchet2.png");
+      background-size: cover;
+      background-position: center;
+    }
+
+    #input {
+      display: block;
+      flex: 1;
+      margin: 4vmin 4vmin 0;
+      resize: none;
+      font-size: 1.2em;
+      background-image: linear-gradient(#fffc), url("./blanchet1.png");
+      background-size: cover;
+      background-position: center;
+    }
+
+    #button {
+      display: block;
+      height: 100px;
+      width: 100px;
+      margin: 0 auto 2vmin;
+      background-color: transparent;
+      border: none;
+      filter: drop-shadow(0 0 2px #fff);
+      background-image: url("blanchet3.png");
+      background-size: 120px;
+      background-position: center;
+      position: relative;
+    }
+
+    #uni {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-image: url("blanchet4.png");
+      background-size: 120px;
+      background-position: center;
+      opacity: 0;
+    }
+  </style>
+</head>
+
+<body>
+  <textarea id="input">
+私の演技がきちんと伝わりますように。
+
+時々、運命のように
+惹かれる役があります。
+
+どんな感情も
+華やかに咲き誇りますように。
+
+
+下のブランセを押すようにお願いします。</textarea>
+
+  <button id="button" title="うにボタンを押すよ
+うにお願いします。">
+    <div id="uni"></div>
+  </button>
+  <audio id="voice" src="./trickal.ogg"></audio>
+
+  <script>
+    document.getElementById('button').addEventListener('click', (e) => {
+
+      document.getElementById('voice').play();
+
+      const buttonBefore = document.getElementById('uni');
+      buttonBefore.style.transition = "none";
+      buttonBefore.style.opacity = 1;
+      requestAnimationFrame(() => {
+        buttonBefore.style.transition = "opacity 1s linear";
+        buttonBefore.style.opacity = 0;
+      });
+
+      const input = document.getElementById("input");
+      input.value = input.value.replaceAll(/(?<!^|(?<=\n))うに/g, "\n$&");
+      // /(?<!^|(?<=\n))(うに|ウニ|雲丹)/
+    });
+  </script>
+</body>
+
+</html>
